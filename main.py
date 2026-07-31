@@ -35,8 +35,8 @@ CI_ENDERECOS = {
 
 DIRETORIO_DADOS = f"H:\\RH\\PONTO E VALE TRANSPORTE\\BDS\\BATIDAS RELOGIO\\"
 
-#control_id.exportar_pontos(CI_USUARIO, CI_SENHA, DIRETORIO_DADOS, CI_ENDERECOS);
-#dimep.exportar_pontos(DIRETORIO_DADOS);
+control_id.exportar_pontos(CI_USUARIO, CI_SENHA, DIRETORIO_DADOS, CI_ENDERECOS);
+dimep.exportar_pontos(DIRETORIO_DADOS);
 totvsrm.importar_pontos(RM_USUARIO, RM_SENHA, DIRETORIO_DADOS);
 
 pyautogui.alert(text='Processo conluído com sucesso!', title='Automação', button='OK')
