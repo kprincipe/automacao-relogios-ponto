@@ -81,7 +81,12 @@ def importar_pontos(usuario, senha, diretorio_dados):
     pyautogui.write("RM")
     pyautogui.press("enter")
 
-    time.sleep(5)
+    while True:
+        try:
+            pyautogui.locateOnScreen("imagens/rm_login.png", confidence=0.9)
+            break
+        except pyautogui.ImageNotFoundException:
+            time.sleep(2)
 
     # Inserir credenciais e entrar
     pyautogui.write(senha)
@@ -92,7 +97,13 @@ def importar_pontos(usuario, senha, diretorio_dados):
     pyautogui.write(usuario)
     pyautogui.press("enter")
 
-    time.sleep(15)
+    while True:
+        try:
+            pyautogui.locateOnScreen("imagens/rm_painel.png", confidence=0.9)
+            print("LOG: Login no TOVS RM efetuado")
+            break
+        except pyautogui.ImageNotFoundException:
+            time.sleep(2)
 
     importar_dado_de_ponto(diretorio_dados, "dimep.txt", "DIMEP - REP")
     importar_dado_de_ponto(diretorio_dados, "control_id_portaria.txt", "CONTROLID")
