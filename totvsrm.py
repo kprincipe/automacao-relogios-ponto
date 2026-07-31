@@ -1,0 +1,108 @@
+import pyautogui
+import time
+
+def calcular():
+    pyautogui.shortcut("alt", "m")
+    pyautogui.press(["c", "a"])
+    time.sleep(1)
+    pyautogui.shortcut("alt", "r")
+    pyautogui.shortcut("alt", "n")
+
+    print(f"LOG: executando calculo...")
+    while True:
+        try:
+            pyautogui.locateOnScreen("imagens/rm_processo_concluido.png")
+            print(f"LOG: cálculo concluído!")
+            break
+        except pyautogui.ImageNotFoundException:
+            time.sleep(10)
+            pass
+    
+    pyautogui.shortcut("alt", "f")
+
+def importar_dado_de_ponto(diretorio_dados, arquivo, relogio):
+    # Entrada de Dados para Importar
+    pyautogui.shortcut("alt", "e")
+    pyautogui.press("n")
+    pyautogui.press("i")
+    pyautogui.press("m")
+
+    time.sleep(5)
+
+    pyautogui.shortcut("ctrl", "a")
+    pyautogui.write(diretorio_dados + arquivo)
+
+    # Selecionar relogio de ponto
+    for _ in range(7):
+        pyautogui.press("tab")
+    
+    pyautogui.press("enter")
+
+    pyautogui.write(relogio)
+    pyautogui.press("enter", presses=2)
+
+    pyautogui.shortcut("alt", "r")
+
+    while True:
+        try:
+            pyautogui.locateOnScreen("imagens/rm_processo_concluido.png")
+            print(f"LOG: processamento concluido: {arquivo}")
+            break
+        except pyautogui.ImageNotFoundException:
+            print(f"LOG: processando {arquivo}...")
+            time.sleep(10)
+            pass
+
+    time.sleep(2)
+    pyautogui.shortcut("alt", "f")
+    time.sleep(2)
+
+def alterar_coligada(coligada):
+    pyautogui.shortcut("alt", "c")
+    pyautogui.press("n")
+    pyautogui.press("a")
+
+    pyautogui.shortcut("shift", "tab")
+    pyautogui.press("enter")
+    
+    pyautogui.write(coligada)
+    pyautogui.press("enter", presses=2)
+
+    for _ in range(2):
+        pyautogui.shortcut("alt", "r")
+
+    pyautogui.press("enter")
+    pyautogui.sleep(5)
+
+# IMPORTAÇÃO DE DADOS DO DIMEP PELO RM
+def importar_pontos(usuario, senha, diretorio_dados):
+    # Abrir RM
+    pyautogui.press("win")
+    pyautogui.write("RM")
+    pyautogui.press("enter")
+
+    time.sleep(5)
+
+    # Inserir credenciais e entrar
+    pyautogui.write(senha)
+
+    # Subir para campo de usuario
+    pyautogui.hotkey("shift", "tab")
+
+    pyautogui.write(usuario)
+    pyautogui.press("enter")
+
+    time.sleep(15)
+
+    importar_dado_de_ponto(diretorio_dados, "dimep.txt", "DIMEP - REP")
+    importar_dado_de_ponto(diretorio_dados, "control_id_portaria.txt", "CONTROLID")
+    importar_dado_de_ponto(diretorio_dados, "control_id_producao.txt", "CONTROLID")
+    calcular();
+
+    alterar_coligada("FIO DE AGUA")
+    importar_dado_de_ponto(diretorio_dados, "control_id_fiodeagua.txt", "REP")
+    calcular();
+    alterar_coligada("BICHO DA SEDA")
+
+    pyautogui.shortcut("alt", "f4")
+    pyautogui.press("enter")
