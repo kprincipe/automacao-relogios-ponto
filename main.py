@@ -6,7 +6,7 @@
 # Autor      : Kinan Principe <kprincipe@outlook.com>
 #
 # Atualizado : 03/08/2026
-# Versão     : 1.1
+# Versão     : 1.2
 
 import control_id
 import dimep

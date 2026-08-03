@@ -72,11 +72,14 @@ def baixar_dados_control_id(endereco, usuario, senha, diretorio, nome_arquivo):
 
     time.sleep(2)
 
-    try:
-        area_click = pa.locateOnScreen('imagens/ci_afd.png', confidence=0.9)
-    except pa.ImageNotFoundException:
-        print("ERRO: Aba 'AFD' não encontrada")
-        exit()
+    while True:
+        try:
+            area_click = pa.locateOnScreen('imagens/ci_afd.png', confidence=0.9)
+            print("LOG: Botão AFD encontrado")
+            break
+        except pa.ImageNotFoundException:
+            print("LOG: Buscando botão AFD...")
+            time.sleep(10)
 
     pa.click(pa.center(area_click).x, pa.center(area_click).y)
     pa.click(pa.center(area_click).x, pa.center(area_click).y + 100)
@@ -127,3 +130,4 @@ def exportar_pontos(usuario, senha, diretorio_dados, enderecos):
 
     for _ in range(3):
         pa.shortcut("ctrl", "w")
+        time.sleep(0.5)

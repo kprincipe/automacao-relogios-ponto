@@ -100,10 +100,12 @@ def exportar_pontos(diretorio_dados):
     pyautogui.press("enter")
     pyautogui.shortcut("alt", "l")
 
+    # Selecionar todos os relogios
     for _ in range(4):
         pyautogui.press("tab")
 
     pyautogui.press("enter")
+    time.sleep(1)
 
     for _ in range(3):
         pyautogui.press("tab")
@@ -130,7 +132,7 @@ def exportar_pontos(diretorio_dados):
             print("LOG: Exportacao DIMEP concluida")
             break
         except pyautogui.ImageNotFoundException:
-            print("LOG: Exportando dados do DIMEP")
+            print("LOG: Exportando dados do DIMEP...")
 
         time.sleep(10)
 
