@@ -116,7 +116,7 @@ def exportar_pontos(diretorio_dados):
     dia_exportacao = data_exportacao.strftime("%d")
     mes_exportacao = data_exportacao.strftime("%m")
 
-    pyautogui.write(dia_exportacao + MES + ANO)
+    pyautogui.write(dia_exportacao + mes_exportacao + ANO)
 
     pyautogui.press("tab")
     pyautogui.write(DIA + MES + ANO)
