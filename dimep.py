@@ -1,18 +1,20 @@
 import pyautogui
 
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 import locale
 
 locale.setlocale(locale.LC_TIME, 'pt_BR.UTF-8')
 
 # Diretorio da exportação do DIMEP
 
-ANO = datetime.today().strftime("%Y")
-MES = datetime.today().strftime("%m")
-DIA = datetime.today().strftime("%d")
+DATA_ATUAL = datetime.today()
 
-DIA_SEMANA = datetime.today().weekday()
+ANO = DATA_ATUAL.strftime("%Y")
+MES = DATA_ATUAL.strftime("%m")
+DIA = DATA_ATUAL.strftime("%d")
+
+DIA_SEMANA = DATA_ATUAL.weekday()
 
 DIMEP_NOME_ARQUIVO = "dimep.txt"
 
@@ -106,11 +108,21 @@ def exportar_pontos(diretorio_dados):
     for _ in range(3):
         pyautogui.press("tab")
 
-    dia_exportacao = str(int(DIA) - 1)
+    offset = 1
+    if DIA_SEMANA == 0:
+        offset = 3
+
+    data_exportacao = DATA_ATUAL - timedelta(days=offset)
+    dia_exportacao = data_exportacao.strftime("%d")
+    mes_exportacao = data_exportacao.strftime("%m")
+
     pyautogui.write(dia_exportacao + MES + ANO)
+
     pyautogui.press("tab")
     pyautogui.write(DIA + MES + ANO)
     pyautogui.press("enter")
+
+    print(f"LOG: Exportando datas {dia_exportacao}/{mes_exportacao}/{ANO} - {DIA}/{MES}/{ANO}")
 
     while True:
         try:

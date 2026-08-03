@@ -1,17 +1,19 @@
 import pyautogui as pa
 
-from datetime import datetime
+from datetime import datetime, timedelta
 import time
 import locale
 
 locale.setlocale(locale.LC_TIME, 'pt_BR.UTF-8')
 
-# Dia, mês e ano no momento de execução
-ANO = datetime.today().strftime("%Y")
-MES = datetime.today().strftime("%m")
-DIA = datetime.today().strftime("%d")
+DATA_ATUAL = datetime.today()
 
-DIA_SENAMA = datetime.today().weekday()
+# Dia, mês e ano no momento de execução
+ANO = DATA_ATUAL.strftime("%Y")
+MES = DATA_ATUAL.strftime("%m")
+DIA = DATA_ATUAL.strftime("%d")
+
+DIA_SEMANA = DATA_ATUAL.weekday()
 
 pa.PAUSE = 0.5
 
@@ -84,8 +86,15 @@ def baixar_dados_control_id(endereco, usuario, senha, diretorio, nome_arquivo):
     for _ in range(2):
         pa.press("tab")
 
-    dia_exportacao = str(int(DIA) - 1)
-    pa.write(dia_exportacao + MES + ANO)
+    offset = 1
+    if DIA_SEMANA == 0:
+        offset = 3
+
+    data_exportacao = DATA_ATUAL - timedelta(days=offset)
+    dia_exportacao = data_exportacao.strftime("%d")
+    mes_exportacao = data_exportacao.strftime("%m")
+
+    pa.write(dia_exportacao + mes_exportacao + ANO)
 
     pa.press("enter")
 
