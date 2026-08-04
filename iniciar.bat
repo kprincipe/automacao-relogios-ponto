@@ -8,4 +8,7 @@ if not exist "venv" (
     pip install -r requirements.txt
 )
 
+taskkill /im rm.exe /f
+taskkill /im dmprep.exe /f
+
 venv\Scripts\python.exe main.py
