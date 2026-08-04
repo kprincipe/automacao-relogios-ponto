@@ -33,7 +33,7 @@ CI_ENDERECOS = {
     "portaria": os.getenv("CI_IP_PORTARIA")
 }
 
-DIRETORIO_DADOS = f"H:\\RH\\PONTO E VALE TRANSPORTE\\BDS\\BATIDAS RELOGIO\\"
+DIRETORIO_DADOS = os.getenv("DIRETORIO_DADOS")
 
 control_id.exportar_pontos(CI_USUARIO, CI_SENHA, DIRETORIO_DADOS, CI_ENDERECOS);
 dimep.exportar_pontos(DIRETORIO_DADOS);
