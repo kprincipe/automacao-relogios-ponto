@@ -8,6 +8,9 @@
 # Atualizado : 05/08/2026
 # Versão     : 1.3
 
+import locale
+locale.setlocale(locale.LC_TIME, 'pt_BR.UTF-8')
+
 import control_id
 import dimep
 import totvsrm
