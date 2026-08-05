@@ -20,6 +20,23 @@ def calcular():
     
     pyautogui.shortcut("alt", "f")
 
+def lancamento_horarios():
+    pyautogui.shortcut("alt", "p")
+    pyautogui.press(["l", "a"])
+    time.sleep(1)
+
+    for _ in range(4):
+        pyautogui.shortcut("alt", "r")
+
+    while True:
+        try:
+            pyautogui.locateOnScreen("imagens/rm_processo_concluido.png", confidence=0.9)
+            break
+        except pyautogui.ImageNotFoundException:
+            time.sleep(2)
+
+    pyautogui.shortcut("alt", "f")
+
 def importar_dado_de_ponto(diretorio_dados, arquivo, relogio):
     # Entrada de Dados para Importar
     pyautogui.shortcut("alt", "e")
@@ -108,11 +125,13 @@ def importar_pontos(usuario, senha, diretorio_dados):
     importar_dado_de_ponto(diretorio_dados, "dimep.txt", "DIMEP - REP")
     importar_dado_de_ponto(diretorio_dados, "control_id_portaria.txt", "CONTROLID")
     importar_dado_de_ponto(diretorio_dados, "control_id_producao.txt", "CONTROLID")
-    calcular();
+    lancamento_horarios()
+    calcular()
 
     alterar_coligada("FIO DE AGUA")
     importar_dado_de_ponto(diretorio_dados, "control_id_fiodeagua.txt", "REP")
-    calcular();
+    lancamento_horarios()
+    calcular()
     alterar_coligada("BICHO DA SEDA")
 
     pyautogui.shortcut("alt", "f4")

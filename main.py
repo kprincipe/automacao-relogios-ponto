@@ -5,8 +5,8 @@
 # Criação    : 31/07/2026
 # Autor      : Kinan Principe <kprincipe@outlook.com>
 #
-# Atualizado : 03/08/2026
-# Versão     : 1.2
+# Atualizado : 05/08/2026
+# Versão     : 1.3
 
 import control_id
 import dimep
