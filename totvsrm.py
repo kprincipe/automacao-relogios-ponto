@@ -4,7 +4,7 @@ import time
 def calcular():
     pyautogui.shortcut("alt", "m")
     pyautogui.press(["c", "a"])
-    time.sleep(1)
+    time.sleep(2)
     pyautogui.shortcut("alt", "r")
     pyautogui.shortcut("alt", "n")
 
