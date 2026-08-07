@@ -92,7 +92,7 @@ def alterar_coligada(coligada):
     pyautogui.sleep(5)
 
 # IMPORTAÇÃO DE DADOS DO DIMEP PELO RM
-def importar_pontos(usuario, senha, diretorio_dados):
+def importar_pontos(usuario, senha, diretorio_dados, trabalhar_proximo_periodo):
     # Abrir RM
     pyautogui.press("win")
     pyautogui.write("RM")
@@ -121,6 +121,29 @@ def importar_pontos(usuario, senha, diretorio_dados):
             break
         except pyautogui.ImageNotFoundException:
             time.sleep(2)
+    
+    if trabalhar_proximo_periodo:
+        pyautogui.shortcut("alt", "c", "o")
+        pyautogui.shortcut("t", "o")
+        
+        time.sleep(2)
+        
+        try:
+            pyautogui.locateOnScreen("imagens/trabalhar_proximo_periodo_desmarcado.png", confidence=0.9)
+        except pyautogui.ImageNotFoundException:
+            for _ in range(5):
+                pyautogui.shortcut("shift", "tab")
+            
+            pyautogui.press("space")
+            pyautogui.shortcut("alt", "S")
+        
+        
+        time.sleep(2)
+        
+        pyautogui.shortcut("alt", "O")
+    
+    exit()
+            
 
     importar_dado_de_ponto(diretorio_dados, "dimep.txt", "DIMEP - REP")
     importar_dado_de_ponto(diretorio_dados, "control_id_portaria.txt", "CONTROLID")
