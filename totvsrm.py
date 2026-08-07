@@ -92,7 +92,7 @@ def alterar_coligada(coligada):
     pyautogui.sleep(5)
 
 # IMPORTAÇÃO DE DADOS DO DIMEP PELO RM
-def importar_pontos(usuario, senha, diretorio_dados):
+def importar_pontos(usuario, senha, diretorio_dados, trabalhar_proximo_periodo):
     # Abrir RM
     pyautogui.press("win")
     pyautogui.write("RM")
@@ -121,6 +121,60 @@ def importar_pontos(usuario, senha, diretorio_dados):
             break
         except pyautogui.ImageNotFoundException:
             time.sleep(2)
+    
+    if trabalhar_proximo_periodo:
+        pyautogui.shortcut("alt", "c", "o")
+        pyautogui.shortcut("t", "o")
+
+#Gabriel: verifica se a opção de trabalhar com o próximo período está marcada
+# Se não estiver marcada, marca a opção e salva as alterações
+# Se estiver, não faz nada e continua o processo de importação de dados
+
+    opcao = -1
+    while True:
+        try:
+            pyautogui.locateOnScreen("imagens/pro_per_men_marcado.png", confidence=0.4)
+            opcao = 1
+            break
+        except pyautogui.ImageNotFoundException:
+            time.sleep(2)
+        try:
+            pyautogui.locateOnScreen("imagens/pro_per_men_desmarcado.png", confidence=0.4)
+            opcao = 0
+            break
+        except pyautogui.ImageNotFoundException:
+            time.sleep(2)
+
+    if(opcao == 0):
+        area_clique = pyautogui.locateOnScreen("trabalhar_proximo_periodo_desmarcado.png", confidence=0.5)
+        centro = pyautogui.center(area_clique)
+        pyautogui.click(centro)
+        pyautogui.press("tab")
+        time.sleep(3)
+        pyautogui.press("enter", presses=2)
+    elif(opcao == 1):
+        pass
+    
+#\\ 
+
+        time.sleep(2)
+        
+        try:
+            pyautogui.locateOnScreen("imagens/trabalhar_proximo_periodo_desmarcado.png", confidence=0.9)
+        except pyautogui.ImageNotFoundException:
+            for _ in range(5):
+                pyautogui.shortcut("shift", "tab")
+            
+            pyautogui.press("space")
+            pyautogui.shortcut("alt", "S")
+        
+        
+        time.sleep(2)
+        
+        pyautogui.shortcut("alt", "O")
+    
+    exit()
+            
 
     importar_dado_de_ponto(diretorio_dados, "dimep.txt", "DIMEP - REP")
     importar_dado_de_ponto(diretorio_dados, "control_id_portaria.txt", "CONTROLID")
