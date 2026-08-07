@@ -130,48 +130,41 @@ def importar_pontos(usuario, senha, diretorio_dados, trabalhar_proximo_periodo):
 # Se não estiver marcada, marca a opção e salva as alterações
 # Se estiver, não faz nada e continua o processo de importação de dados
 
-    opcao = -1
     while True:
         try:
-            pyautogui.locateOnScreen("imagens/pro_per_men_marcado.png", confidence=0.4)
-            opcao = 1
-            break
+            area_parametro = pyautogui.locateOnScreen("imagens/trabalhar_proximo_periodo_desmarcado.png", confidence=0.70)
+            if area_parametro is not None:
+                break
         except pyautogui.ImageNotFoundException:
-            time.sleep(2)
-        try:
-            pyautogui.locateOnScreen("imagens/pro_per_men_desmarcado.png", confidence=0.4)
-            opcao = 0
-            break
-        except pyautogui.ImageNotFoundException:
-            time.sleep(2)
+            print("LOG: Aguardando carregamento da tela de parâmetros...")
+            time.sleep(5)
 
-    if(opcao == 0):
-        area_clique = pyautogui.locateOnScreen("trabalhar_proximo_periodo_desmarcado.png", confidence=0.5)
-        centro = pyautogui.center(area_clique)
-        pyautogui.click(centro)
+    centro_parametro = pyautogui.center(area_parametro)
+
+    OFFSET_X = -120
+
+    x_checkbox = int(centro_parametro.x + OFFSET_X)
+    y_checkbox = int(centro_parametro.y)
+
+    cor_rgb = pyautogui.pixel(x_checkbox, y_checkbox)
+
+    print(f"LOG: Pixel RGB do checkbox: {cor_rgb} posição: ({x_checkbox}, {y_checkbox})")
+
+    esta_marcado = (cor_rgb[2] > 150 and cor_rgb[0] < 100)  
+
+    if not esta_marcado:
+        print("LOG: Checkbox está DESMARCADO (detectado via Pixel RGB).)")
+        pyautogui.click(x_checkbox, y_checkbox)
         pyautogui.press("tab")
-        time.sleep(3)
+        time.sleep(5)
         pyautogui.press("enter", presses=2)
-    elif(opcao == 1):
-        pass
-    
+    else:
+        print("LOG: Opção de trabalhar com o próximo período já está MARCADA (detectado via Pixel RGB)")
+        pyautogui.press("tab", presses=3)
+        pyautogui.press("enter")
 #\\ 
 
-        time.sleep(2)
-        
-        try:
-            pyautogui.locateOnScreen("imagens/trabalhar_proximo_periodo_desmarcado.png", confidence=0.9)
-        except pyautogui.ImageNotFoundException:
-            for _ in range(5):
-                pyautogui.shortcut("shift", "tab")
-            
-            pyautogui.press("space")
-            pyautogui.shortcut("alt", "S")
-        
-        
-        time.sleep(2)
-        
-        pyautogui.shortcut("alt", "O")
+    time.sleep(2)
     
     exit()
             
