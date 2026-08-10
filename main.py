@@ -2,11 +2,12 @@
 # ControlID e DIMEP e posterior importação no software TOTVS RM com recálculos
 # em suas respectivas coligadas.
 #
-# Criação    : 31/07/2026
-# Autor      : Kinan Principe <kprincipe@outlook.com>
+# Criação      : 31/07/2026
+# Autores      : Kinan Principe <kprincipe@outlook.com>
+#              : Gabriel Magalhães <gabrirodrimag10@gmail.com>
 #
-# Atualizado : 05/08/2026
-# Versão     : 1.4
+# Atualizado   : 10/08/2026
+# Versão       : 1.4
 
 import locale
 locale.setlocale(locale.LC_TIME, 'pt_BR.UTF-8')
@@ -43,13 +44,9 @@ DIRETORIO_DADOS = getenv("DIRETORIO_DADOS")
 
 trabalhar_com_proximo_periodo = False
 
-# PERGUNTAS
-# + Existe a possibilidade de não ter nenhum período ativo?
-# + 
-
 def verificar_periodo():
     # Atribui data do dia de execução
-    data_atual = datetime.datetime.now()#(2026, 7, 15)
+    data_atual = datetime.datetime.now()
     
     # Conecta com o Banco de Dados com informações da TOTVS
     conexao = mssql_python.connect(getenv("SQL_CONNECTION_STRING"))
@@ -66,18 +63,17 @@ def verificar_periodo():
     fora_de_periodo = False
     periodo_futuro_existe = False
     
-    #linhas.append((datetime.datetime(2026, 8, 15), 2, 0))
-    
     for linha in linhas:
         data_final_periodo, status_periodo, ativo = linha[0], linha[1], linha[2]
-        
-        # if(status_periodo == 2): continue
         
         print(linha)
         
         # Verifica se data atual está fora do período ativo
-        if ativo == 1 and data_atual > data_final_periodo:
-            fora_de_periodo = True
+        if ativo == 1:
+            if data_atual > data_final_periodo:
+                fora_de_periodo = True
+            else:
+                return False
         
         # Verifica se existe um período futuro
         if status_periodo == 2:
@@ -93,8 +89,6 @@ def verificar_periodo():
     return False
 
 trabalhar_com_proximo_periodo = verificar_periodo()
-
-print(trabalhar_com_proximo_periodo)
 
 #control_id.exportar_pontos(CI_USUARIO, CI_SENHA, DIRETORIO_DADOS, CI_ENDERECOS);
 #dimep.exportar_pontos(DIRETORIO_DADOS);
