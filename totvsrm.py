@@ -162,7 +162,6 @@ def importar_pontos(usuario, senha, diretorio_dados, trabalhar_proximo_periodo):
             print("LOG: Opção de trabalhar com o próximo período já está MARCADA (detectado via Pixel RGB)")
             pyautogui.press("tab", presses=3)
             pyautogui.press("enter")
-    exit()
 
     time.sleep(2)
             
