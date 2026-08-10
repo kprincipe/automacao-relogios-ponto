@@ -90,8 +90,8 @@ def verificar_periodo():
 
 trabalhar_com_proximo_periodo = verificar_periodo()
 
-#control_id.exportar_pontos(CI_USUARIO, CI_SENHA, DIRETORIO_DADOS, CI_ENDERECOS);
-#dimep.exportar_pontos(DIRETORIO_DADOS);
+control_id.exportar_pontos(CI_USUARIO, CI_SENHA, DIRETORIO_DADOS, CI_ENDERECOS);
+dimep.exportar_pontos(DIRETORIO_DADOS);
 totvsrm.importar_pontos(RM_USUARIO, RM_SENHA, DIRETORIO_DADOS, trabalhar_com_proximo_periodo);
 
 pyautogui.alert(text='Processo conluído com sucesso!', title='Automação', button='OK')
